@@ -13,12 +13,17 @@ public class Player : MonoBehaviour
     }
     public State state;
 
+    public SpriteRenderer inspectIcon;
+    public bool keyGotten;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         body = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
+
+        inspectIcon.enabled = false;
     }
 
     // Update is called once per frame
@@ -32,6 +37,7 @@ public class Player : MonoBehaviour
             case State.NoMove:
                 break;
         }
+        IconRotations();
     }
 
     private void Movement()
@@ -53,5 +59,73 @@ public class Player : MonoBehaviour
         }
 
         anim.SetBool("move", horizontalInput != 0 || verticalInput != 0);
+    }
+
+    public void StopMoving(int react)
+    {
+        body.linearVelocity = new Vector2(0, 0);
+        state = State.NoMove;
+        anim.SetInteger("react", react);
+    }
+
+    public void StartMoving()
+    {
+        state = State.Standard;
+        anim.SetInteger("react", 0);
+    }
+
+    private void IconRotations()
+    {
+        if (transform.localScale.x == 1)
+        {
+            inspectIcon.transform.localScale = Vector3.one;
+            //talkIcon.transform.localScale = Vector3.one;
+            //goIcon.transform.localScale = Vector3.one;
+        }
+
+        if (transform.localScale.x == -1)
+        {
+            inspectIcon.transform.localScale = new Vector3(-1, 1, 1);
+            //talkIcon.transform.localScale = new Vector3(-1, 1, 1);
+            //goIcon.transform.localScale = new Vector3(-1, 1, 1);
+        }
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Inspect" && state != State.NoMove)
+        {
+            inspectIcon.enabled = true;
+
+            if (collision.gameObject.GetComponent("InteractableObject") as InteractableObject != null)
+            {
+                if (collision.gameObject.GetComponent<InteractableObject>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("Safe") as Safe != null)
+            {
+                if (keyGotten == true)
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Inspect")
+        {
+            inspectIcon.color = Color.white;
+            inspectIcon.enabled = false;
+
+        }
     }
 }
