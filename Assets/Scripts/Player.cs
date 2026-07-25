@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
 
     public SpriteRenderer inspectIcon;
     public bool keyGotten;
+    public int toolProgress = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -112,6 +113,42 @@ public class Player : MonoBehaviour
             if (collision.gameObject.GetComponent("Safe") as Safe != null)
             {
                 if (keyGotten == true)
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("TrashCan") as TrashCan != null)
+            {
+                if (collision.gameObject.GetComponent<TrashCan>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("Cabinet") as Cabinet != null)
+            {
+                if (collision.gameObject.GetComponent<Cabinet>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("JumpForce") as JumpForce != null)
+            {
+                if (collision.gameObject.GetComponent<JumpForce>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
                 {
                     inspectIcon.color = Color.gray;
                 }

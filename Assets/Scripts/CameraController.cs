@@ -38,6 +38,16 @@ public class CameraController : MonoBehaviour
     {
         Vector3 targetPosition = player.position + offset;
         targetPosition.y = 0;
+
+        if (targetPosition.x < 0)
+        {
+            targetPosition.x = 0;
+        }
+
+        if (targetPosition.x > 5.5f)
+        {
+            targetPosition.x = 5.5f;
+        }
         transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);
     }
 }
