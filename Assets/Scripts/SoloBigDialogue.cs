@@ -27,6 +27,9 @@ public class SoloBigDialogue : MonoBehaviour
     private bool ending = false;
     public float dampSpeed;
     public CameraController mainCamera;
+    public bool sceneTransition;
+    public LevelLoader loader;
+    public string sceneName;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +40,13 @@ public class SoloBigDialogue : MonoBehaviour
         mainText.text = string.Empty;
         mainCamera = CameraController.FindAnyObjectByType<CameraController>();
         mainCamera.state = CameraController.State.StayStill;
+
+        nameText.text = "Riley";
+
+        if (sceneTransition)
+        {
+            loader = LevelLoader.FindAnyObjectByType<LevelLoader>();
+        }
 
         BeginningSprite();
         SetPositions();
@@ -160,10 +170,10 @@ public class SoloBigDialogue : MonoBehaviour
             textBox.transform.position = Vector3.Lerp(textBox.transform.position, textBoxEndPosition, t);
             yield return null;
         }
-        //if (sceneTransition)
-        //{
-        //    loader.LoadNextLevel(sceneName);
-        //}
+        if (sceneTransition)
+        {
+            loader.LoadNextLevel(sceneName);
+        }
 
         mainCamera.state = mainCamera.initialState;
 

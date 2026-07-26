@@ -18,9 +18,12 @@ public class GameManager : MonoBehaviour
     public bool exploded = false;
     public DoorTransition transition;
     public GameObject retryMenu;
+    public float timerRate = 1.0f;
+    public AudioSource source;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        StaticData.usbStick = false;
         GenerateProgressCode();
         GenerateBookshelfCode();
         GenerateGameCode();
@@ -30,7 +33,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        timer -= Time.deltaTime;
+        timer -= timerRate * Time.deltaTime;
         if (timer < 0)
         {
             timer = 0;
@@ -83,6 +86,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator Retry()
     {
+        source.Stop();
         yield return new WaitForSeconds(3);
         retryMenu.SetActive(true);
     }

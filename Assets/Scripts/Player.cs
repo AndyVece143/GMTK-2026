@@ -19,6 +19,7 @@ public class Player : MonoBehaviour
     public int toolProgress = 0;
     public bool usbGotten;
     public bool extraKeyGotten;
+    public bool drink = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -173,6 +174,30 @@ public class Player : MonoBehaviour
             if (collision.gameObject.GetComponent("Laptop") as Laptop != null)
             {
                 if (collision.gameObject.GetComponent<Laptop>().gameWon == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("CoolDrinks") as CoolDrinks != null)
+            {
+                if (collision.gameObject.GetComponent<CoolDrinks>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("SecretBox") as SecretBox != null)
+            {
+                if (collision.gameObject.GetComponent<SecretBox>().checker == false)
                 {
                     inspectIcon.color = Color.white;
                 }

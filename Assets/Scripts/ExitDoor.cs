@@ -33,7 +33,7 @@ public class ExitDoor : MonoBehaviour
                 switch (player.keyGotten)
                 {
                     case true:
-                        loader.LoadNextLevel("Title");
+                        loader.LoadNextLevel("Epilogue");
                         break;
                     case false:
                         InspectBox newInspectBox = Instantiate(inspectBox);

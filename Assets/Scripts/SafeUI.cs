@@ -1,6 +1,5 @@
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class SafeUI : MonoBehaviour
@@ -25,6 +24,8 @@ public class SafeUI : MonoBehaviour
     public Safe safeInteract;
     public Canvas canvas;
     public GameManager manager;
+    public AudioClip keyNoise;
+    public AudioClip explosion;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -76,6 +77,7 @@ public class SafeUI : MonoBehaviour
 
     IEnumerator DoorFlying()
     {
+        SoundManager.instance.PlaySound(explosion);
         Vector3 doorStartPosition = door.transform.position;
         Vector3 doorEndPosition = new Vector3(door.transform.position.x + 13, door.transform.position.y, door.transform.position.z);
 
@@ -95,6 +97,7 @@ public class SafeUI : MonoBehaviour
 
     IEnumerator TextBoxMove()
     {
+        SoundManager.instance.PlaySound(keyNoise);
         float time = 0;
         while (time < duration)
         {
