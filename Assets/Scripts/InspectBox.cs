@@ -22,12 +22,15 @@ public class InspectBox : MonoBehaviour
     public CameraController mainCamera;
     public float dampSpeed;
     public Safe safe;
+    public bool extraRoom;
+    public GameManager manager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         canvas = GetComponent<Canvas>();
         canvas.worldCamera = Camera.main;
         mainCamera = CameraController.FindAnyObjectByType<CameraController>();
+        manager = GameManager.FindAnyObjectByType<GameManager>();
         player = Player.FindAnyObjectByType<Player>();
         textComponent.text = string.Empty;
         SetPosition();
@@ -42,6 +45,11 @@ public class InspectBox : MonoBehaviour
             {
                 NextLine();
             }
+        }
+
+        if (manager.timer <= 0)
+        {
+            Destroy(gameObject);
         }
     }
 
@@ -147,6 +155,11 @@ public class InspectBox : MonoBehaviour
 
         player.StartMoving();
         mainCamera.state = mainCamera.initialState;
+
+        if (extraRoom)
+        {
+            mainCamera.state = CameraController.State.FollowPlayer2;
+        }
         Destroy(gameObject);
     }
 }

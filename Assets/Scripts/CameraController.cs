@@ -10,6 +10,7 @@ public class CameraController : MonoBehaviour
     public enum State
     {
         FollowPlayer,
+        FollowPlayer2,
         StayStill,
     }
     public State state;
@@ -28,6 +29,9 @@ public class CameraController : MonoBehaviour
         {
             case State.FollowPlayer:
                 FollowPlayer();
+                break;
+            case State.FollowPlayer2:
+                FollowPlayer2();
                 break;
             case State.StayStill:
                 break;
@@ -49,5 +53,10 @@ public class CameraController : MonoBehaviour
             targetPosition.x = 5.5f;
         }
         transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);
+    }
+
+    private void FollowPlayer2()
+    {
+        transform.position = new Vector3(30, 0, transform.position.z);
     }
 }

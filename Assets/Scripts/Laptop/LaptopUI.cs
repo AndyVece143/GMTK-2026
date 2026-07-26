@@ -55,6 +55,11 @@ public class LaptopUI : MonoBehaviour
             beginEnd = true;
             StartCoroutine(Loser());
         }
+
+        if (manager.timer <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     void SpawnSpikes()

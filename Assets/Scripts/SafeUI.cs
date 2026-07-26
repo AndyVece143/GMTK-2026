@@ -42,7 +42,10 @@ public class SafeUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (manager.timer <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     void SetPosition()

@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,6 +12,12 @@ public class GameManager : MonoBehaviour
     public string fullCode;
     public int bookshelfA;
     public int bookshelfB;
+
+    public Player player;
+    public AudioClip explosion;
+    public bool exploded = false;
+    public DoorTransition transition;
+    public GameObject retryMenu;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +34,15 @@ public class GameManager : MonoBehaviour
         if (timer < 0)
         {
             timer = 0;
+            player.StopMoving(2);
+            if (exploded == false)
+            {
+                exploded = true;
+                SoundManager.instance.PlaySound(explosion);
+                transition.Explode();
+                StartCoroutine(Retry());
+            }
+
         }
         int seconds = (int)timer % 60;
         int minutes = (int)timer / 60;
@@ -63,5 +79,11 @@ public class GameManager : MonoBehaviour
     {
         fullCode = "" + bookshelfCode + "" + progressCode + "" + gameCode;
         Debug.Log("Full code: " +  fullCode);
+    }
+
+    IEnumerator Retry()
+    {
+        yield return new WaitForSeconds(3);
+        retryMenu.SetActive(true);
     }
 }

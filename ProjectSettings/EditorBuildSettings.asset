@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Disclaimer.unity
     guid: b18cc98a2dc575f408c0e4e3c8c52bbc
   - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: c40dea7ee0d765348a3b5a812082babc
+  - enabled: 1
     path: Assets/Scenes/Prologue.unity
     guid: 9ea046a59fe1d2840b2ec249f65a582f
   - enabled: 1

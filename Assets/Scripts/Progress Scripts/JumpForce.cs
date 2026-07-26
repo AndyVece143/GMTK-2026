@@ -50,7 +50,7 @@ public class JumpForce : MonoBehaviour
                 }
                 else
                 {
-                    codeGot[0] = "The code was " + manager.progressCode + ".";
+                    codeGot[0] = "The code on the blue paper was " + manager.progressCode + ".";
                     newInspectBox.lines = codeGot;
                 }
                 interactable = true;

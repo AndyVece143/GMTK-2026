@@ -14,8 +14,11 @@ public class Player : MonoBehaviour
     public State state;
 
     public SpriteRenderer inspectIcon;
+    public SpriteRenderer goIcon;
     public bool keyGotten;
     public int toolProgress = 0;
+    public bool usbGotten;
+    public bool extraKeyGotten;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +28,7 @@ public class Player : MonoBehaviour
         anim = GetComponent<Animator>();
 
         inspectIcon.enabled = false;
+        goIcon.enabled = false;
     }
 
     // Update is called once per frame
@@ -81,14 +85,14 @@ public class Player : MonoBehaviour
         {
             inspectIcon.transform.localScale = Vector3.one;
             //talkIcon.transform.localScale = Vector3.one;
-            //goIcon.transform.localScale = Vector3.one;
+            goIcon.transform.localScale = Vector3.one;
         }
 
         if (transform.localScale.x == -1)
         {
             inspectIcon.transform.localScale = new Vector3(-1, 1, 1);
             //talkIcon.transform.localScale = new Vector3(-1, 1, 1);
-            //goIcon.transform.localScale = new Vector3(-1, 1, 1);
+            goIcon.transform.localScale = new Vector3(-1, 1, 1);
         }
     }
 
@@ -178,6 +182,11 @@ public class Player : MonoBehaviour
                 }
             }
         }
+
+        if (collision.gameObject.tag == "Door" && state != State.NoMove)
+        {
+            goIcon.enabled = true;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -187,6 +196,10 @@ public class Player : MonoBehaviour
             inspectIcon.color = Color.white;
             inspectIcon.enabled = false;
 
+        }
+        if (collision.gameObject.tag == "Door")
+        {
+            goIcon.enabled = false;
         }
     }
 }
