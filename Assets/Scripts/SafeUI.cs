@@ -24,6 +24,7 @@ public class SafeUI : MonoBehaviour
     public CameraController mainCamera;
     public Safe safeInteract;
     public Canvas canvas;
+    public GameManager manager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,7 +33,9 @@ public class SafeUI : MonoBehaviour
         canvas.worldCamera = Camera.main;
         player = Player.FindAnyObjectByType<Player>();
         mainCamera = CameraController.FindAnyObjectByType<CameraController>();
+        manager = GameManager.FindAnyObjectByType<GameManager>();
         inputField.characterLimit = 6;
+        inputField.Select();
         SetPosition();
     }
 
@@ -122,7 +125,7 @@ public class SafeUI : MonoBehaviour
 
     public void ConfirmButton()
     {
-        if (inputField.text == "696969" && doorOpen == false)
+        if (inputField.text == manager.fullCode && doorOpen == false)
         {
             doorOpen = true;
             Debug.Log("YES");

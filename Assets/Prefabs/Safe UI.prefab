@@ -84,6 +84,10 @@ MonoBehaviour:
   dooration: 3
   spinSpeed: 360
   dampSpeed: 7
+  player: {fileID: 0}
+  mainCamera: {fileID: 0}
+  safeInteract: {fileID: 0}
+  canvas: {fileID: 0}
 --- !u!114 &406392698514468364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,7 +514,7 @@ MonoBehaviour:
   m_text: "\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
-  m_sharedMaterial: {fileID: -5664598994911665882, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
+  m_sharedMaterial: {fileID: 3243409560513602828, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -802,7 +806,7 @@ MonoBehaviour:
   m_text: You got the key!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
-  m_sharedMaterial: {fileID: -5664598994911665882, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
+  m_sharedMaterial: {fileID: 3243409560513602828, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -940,7 +944,7 @@ MonoBehaviour:
   m_text: Code???
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
-  m_sharedMaterial: {fileID: -5664598994911665882, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
+  m_sharedMaterial: {fileID: 3243409560513602828, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

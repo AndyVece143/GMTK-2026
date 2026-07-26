@@ -153,6 +153,30 @@ public class Player : MonoBehaviour
                     inspectIcon.color = Color.gray;
                 }
             }
+
+            if (collision.gameObject.GetComponent("Bookshelf") as Bookshelf != null)
+            {
+                if (collision.gameObject.GetComponent<Bookshelf>().checker == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
+
+            if (collision.gameObject.GetComponent("Laptop") as Laptop != null)
+            {
+                if (collision.gameObject.GetComponent<Laptop>().gameWon == false)
+                {
+                    inspectIcon.color = Color.white;
+                }
+                else
+                {
+                    inspectIcon.color = Color.gray;
+                }
+            }
         }
     }
 

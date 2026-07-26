@@ -73,7 +73,7 @@ MonoBehaviour:
     reading!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
-  m_sharedMaterial: {fileID: -5664598994911665882, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
+  m_sharedMaterial: {fileID: 3243409560513602828, guid: 55134013ce6c5894786218f6c33b4cd4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -269,6 +269,7 @@ MonoBehaviour:
   ready: 0
   mainCamera: {fileID: 0}
   dampSpeed: 7
+  safe: {fileID: 0}
 --- !u!1 &6837896515071832288
 GameObject:
   m_ObjectHideFlags: 0

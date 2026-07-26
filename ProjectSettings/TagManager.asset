@@ -5,14 +5,17 @@ TagManager:
   serializedVersion: 3
   tags:
   - Inspect
+  - Switch
+  - Spike
+  - Win
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground Layer
   - Water
   - UI
-  - 
+  - Laptop
   - 
   - 
   - 
