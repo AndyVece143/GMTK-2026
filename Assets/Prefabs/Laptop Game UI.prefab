@@ -286,6 +286,7 @@ MonoBehaviour:
   state: 0
   anim: {fileID: 8638463147902393595}
   jumpSound: {fileID: 8300000, guid: a2412f390ca2c0d4197ffa5d40c9a0cb, type: 3}
+  hurtSound: {fileID: 8300000, guid: a795dfdb487c4a0459897ed1b6a291ce, type: 3}
 --- !u!61 &6035233029835583143
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1094,6 +1095,7 @@ MonoBehaviour:
   state: 0
   anim: {fileID: 0}
   jumpSound: {fileID: 8300000, guid: a2412f390ca2c0d4197ffa5d40c9a0cb, type: 3}
+  hurtSound: {fileID: 0}
 --- !u!95 &502284133651780401
 Animator:
   serializedVersion: 7

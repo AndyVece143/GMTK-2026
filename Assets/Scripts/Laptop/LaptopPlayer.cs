@@ -21,6 +21,7 @@ public class LaptopPlayer : MonoBehaviour
 
     public Animator anim;
     [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip hurtSound;
     //public bool cannotJump;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -123,6 +124,7 @@ public class LaptopPlayer : MonoBehaviour
     {
         if (collision.gameObject.tag == "Spike" && state != State.Hurt)
         {
+            SoundManager.instance.PlaySound(hurtSound);
             state = State.Hurt;
         }
     }
